@@ -156,7 +156,6 @@ func Drawdown(d *draft.Draft) (*Cloth, error) {
 	}
 
 	c := &Cloth{Name: d.Name, picks: picks, ends: ends}
-	row := make([]bool, ends)
 	for pick := 0; pick < picks; pick++ {
 		treadle := treadling[pick]
 		if treadle < 1 || treadle > d.Treadles() {
@@ -164,6 +163,7 @@ func Drawdown(d *draft.Draft) (*Cloth, error) {
 				d.Name, pick+1, treadle, d.Treadles())
 		}
 		lifted := moved[treadle]
+		row := make([]bool, ends)
 		for end := 0; end < ends; end++ {
 			row[end] = lifted[threading[end]]
 		}
